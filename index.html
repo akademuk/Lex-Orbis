@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex & Orbis | Premium Legal Counsel</title>
+    <meta name="description" content="Elite legal representation for those who demand excellence. Specializing in corporate, family, and criminal law.">
+    
+    <!-- Fonts -->
+    <link href="css/fonts.css" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Premium) -->
+    <script src="js/phosphor-icons.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="js/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--color-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--color-secondary) / <alpha-value>)',
+                        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+                        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+                        gold: 'rgb(var(--color-gold) / <alpha-value>)',
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Icons -->
+    <!-- Lucide removed in favor of Phosphor -->
+    
+    <!-- Libraries Styles -->
+    <link rel="stylesheet" href="css/aos.css" />
+    <link rel="stylesheet" href="css/fancybox.css"/>
+    <link rel="stylesheet" href="css/swiper-bundle.min.css"/>
+
+    <style>
+        /* Theme Variables */
+        :root {
+            /* Default (Justice - Navy & Gold) */
+            --color-primary: 20 30 46;      /* Deep Navy */
+            --color-secondary: 15 23 42;    /* Darker Navy */
+            --color-accent: 248 250 252;    /* Light Gray */
+            --color-surface: 255 255 255;   /* White */
+            --color-gold: 212 175 55;       /* Classic Gold */
+        }
+
+        [data-theme="liberty"] {
+            /* Charcoal & Silver */
+            --color-primary: 38 38 38;      /* Neutral 800 */
+            --color-secondary: 23 23 23;    /* Neutral 900 */
+            --color-accent: 245 245 245;    /* Neutral 100 */
+            --color-surface: 255 255 255;
+            --color-gold: 163 163 163;      /* Silver */
+        }
+
+        [data-theme="verdict"] {
+            /* Deep Green & Bronze */
+            --color-primary: 6 78 59;       /* Emerald 900 */
+            --color-secondary: 2 44 34;     /* Emerald 950 */
+            --color-accent: 236 253 245;    /* Emerald 50 */
+            --color-surface: 255 255 255;
+            --color-gold: 180 83 9;         /* Bronze */
+        }
+
+        [data-theme="equity"] {
+            /* Burgundy & Cream */
+            --color-primary: 136 19 55;     /* Rose 900 */
+            --color-secondary: 76 5 25;     /* Rose 950 */
+            --color-accent: 255 241 242;    /* Rose 50 */
+            --color-surface: 255 255 255;
+            --color-gold: 251 191 36;       /* Amber */
+        }
+
+        [data-theme="trust"] {
+            /* Royal Blue & Platinum */
+            --color-primary: 30 58 138;     /* Blue 900 */
+            --color-secondary: 23 37 84;    /* Blue 950 */
+            --color-accent: 239 246 255;    /* Blue 50 */
+            --color-surface: 255 255 255;
+            --color-gold: 229 231 235;      /* Platinum */
+        }
+
+        /* Developer Badge */
+        .developer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            opacity: 1;
+        }
+
+        .developer-badge:hover {
+            border-color: rgb(var(--color-gold));
+            box-shadow: 0 0 20px rgba(var(--color-gold), 0.3);
+            transform: translateY(-2px);
+            color: rgb(var(--color-gold));
+        }
+
+        .developer-badge__dot {
+            width: 6px;
+            height: 6px;
+            background: rgb(var(--color-gold));
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .developer-badge__dot::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Dark Mode Overrides */
+        .dark {
+            --color-surface: 15 23 42;      /* Slate 900 */
+            --color-accent: 30 41 59;       /* Slate 800 */
+            --color-primary: 248 250 252;   /* Slate 50 (Text becomes light) */
+            --color-secondary: 226 232 240; /* Slate 200 */
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--color-gold)); border-radius: 4px; }
+        
+        .text-gold { color: rgb(var(--color-gold)); }
+        .bg-gold { background-color: rgb(var(--color-gold)); }
+        .border-gold { border-color: rgb(var(--color-gold)); }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, #bf953f, #fcf6ba, #b38728) 1;
+        }
+
+        /* Custom Swiper Pagination */
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: transparent;
+            border: 1px solid rgb(var(--color-gold));
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            border-radius: 50%; /* Circle by default */
+        }
+        
+        .swiper-pagination-bullet-active {
+            width: 30px;
+            background: rgb(var(--color-gold));
+            opacity: 1;
+            border-radius: 6px; /* Rounded rectangle when active */
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-surface dark:bg-slate-950 dark:text-slate-300 overflow-x-hidden transition-colors duration-500">
+
+    <!-- 1. Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-primary/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-white/10" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-4 group">
+                    <div class="relative flex items-center justify-center">
+                        <i class="ph ph-scales ph-fill text-4xl text-gold relative z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl font-bold text-white tracking-widest uppercase leading-none">Lex<span class="text-gold"> & </span>Orbis</span>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="h-[1px] w-4 bg-gold/50"></div>
+                            <span class="text-[9px] text-slate-300 tracking-[0.3em] uppercase">Est. 1985</span>
+                            <div class="h-[1px] w-4 bg-gold/50"></div>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm uppercase tracking-widest text-white/80 hover:text-gold transition-colors">Home</a>
+                    <a href="#about" class="text-sm uppercase tracking-widest text-white/80 hover:text-gold transition-colors">Firm</a>
+                    <a href="#practice" class="text-sm uppercase tracking-widest text-white/80 hover:text-gold transition-colors">Practice</a>
+                    <a href="#attorneys" class="text-sm uppercase tracking-widest text-white/80 hover:text-gold transition-colors">Team</a>
+                    <a href="#results" class="text-sm uppercase tracking-widest text-white/80 hover:text-gold transition-colors">Results</a>
+                    
+                    <!-- Theme Selector -->
+                    <div class="relative group">
+                        <button class="p-2 text-white/80 hover:text-gold transition-colors">
+                            <i class="ph ph-palette ph-light text-xl"></i>
+                        </button>
+                        <!-- Dropdown with bridge -->
+                        <div class="absolute top-full right-0 pt-4 w-56 hidden group-hover:block">
+                            <div class="bg-white dark:bg-slate-900 rounded-none shadow-2xl border border-gold/20 p-4">
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Select Theme</div>
+                                <div class="space-y-2">
+                                    <button onclick="setTheme('default')" class="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-3 text-slate-600 dark:text-slate-300 transition-colors border-l-2 border-transparent hover:border-gold">
+                                        <div class="w-3 h-3 bg-[#141e2e]"></div> Justice (Navy)
+                                    </button>
+                                    <button onclick="setTheme('liberty')" class="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-3 text-slate-600 dark:text-slate-300 transition-colors border-l-2 border-transparent hover:border-gold">
+                                        <div class="w-3 h-3 bg-[#262626]"></div> Liberty (Grey)
+                                    </button>
+                                    <button onclick="setTheme('verdict')" class="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-3 text-slate-600 dark:text-slate-300 transition-colors border-l-2 border-transparent hover:border-gold">
+                                        <div class="w-3 h-3 bg-[#064e3b]"></div> Verdict (Green)
+                                    </button>
+                                    <button onclick="setTheme('equity')" class="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-3 text-slate-600 dark:text-slate-300 transition-colors border-l-2 border-transparent hover:border-gold">
+                                        <div class="w-3 h-3 bg-[#881337]"></div> Equity (Red)
+                                    </button>
+                                    <button onclick="setTheme('trust')" class="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-3 text-slate-600 dark:text-slate-300 transition-colors border-l-2 border-transparent hover:border-gold">
+                                        <div class="w-3 h-3 bg-[#1e3a8a]"></div> Trust (Blue)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="px-8 py-3 bg-gold text-primary font-bold text-sm uppercase tracking-widest hover:bg-white transition-all duration-300">
+                        Free Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white w-10 h-10 relative focus:outline-none z-50" id="mobile-menu-btn">
+                    <span class="sr-only">Open main menu</span>
+                    <div class="block w-6 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <span aria-hidden="true" class="block absolute h-0.5 w-6 bg-current transform transition duration-500 ease-in-out -translate-y-2"></span>
+                        <span aria-hidden="true" class="block absolute h-0.5 w-6 bg-current transform transition duration-500 ease-in-out"></span>
+                        <span aria-hidden="true" class="block absolute h-0.5 w-6 bg-current transform transition duration-500 ease-in-out translate-y-2"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="lg:hidden absolute top-full left-0 w-full h-screen bg-primary dark:bg-slate-900 border-t border-white/10 transition-all duration-500 ease-in-out transform origin-top -translate-y-[120%] opacity-0 pointer-events-none" id="mobile-menu">
+            <div class="flex flex-col p-8 gap-6 items-center text-center">
+                <a href="#home" class="text-xl text-white font-serif">Home</a>
+                <a href="#about" class="text-xl text-white font-serif">Firm</a>
+                <a href="#practice" class="text-xl text-white font-serif">Practice Areas</a>
+                <a href="#attorneys" class="text-xl text-white font-serif">Attorneys</a>
+                <a href="#contact" class="px-8 py-4 bg-gold text-primary font-bold uppercase tracking-widest w-full">
+                    Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative min-h-screen lg:h-screen flex items-center justify-center overflow-hidden py-32 lg:py-0">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80')] bg-cover bg-center bg-no-repeat"></div>
+            
+            <div class="absolute inset-0 bg-slate-950/60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+            
+            <!-- Cinematic Grain Overlay -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+        </div>
+
+        <!-- Art Director Elements: Floating Marquee -->
+        <div class="absolute top-1/3 left-0 w-full overflow-hidden opacity-5 pointer-events-none select-none">
+            <div class="whitespace-nowrap animate-[marquee_60s_linear_infinite] font-display font-bold text-[10rem] text-white leading-none">
+                JUSTICE • INTEGRITY • EXCELLENCE • GLOBAL • STRATEGY • JUSTICE • INTEGRITY • EXCELLENCE • GLOBAL • STRATEGY
+            </div>
+        </div>
+
+        <!-- Art Director Elements: Decorative Seal -->
+        <div class="absolute top-32 right-10 md:right-32 hidden lg:block rellax" data-rellax-speed="-2">
+            <div class="relative w-32 h-32 animate-[spin_30s_linear_infinite]">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-gold/20">
+                    <path id="curve" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                    <text font-size="11" font-family="Cinzel" font-weight="bold" letter-spacing="2">
+                        <textPath href="#curve">
+                            LEX & ORBIS • ESTABLISHED 1985 •
+                        </textPath>
+                    </text>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <i class="ph ph-star-four ph-fill text-gold/40 text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-4 mb-8 px-6 py-2 border border-gold/30 bg-black/40 backdrop-blur-md rounded-full rellax" data-rellax-speed="1" data-aos="fade-down">
+                <div class="w-2 h-2 bg-gold rounded-full animate-pulse"></div>
+                <span class="text-gold text-xs font-bold tracking-[0.3em] uppercase">Premium Legal Counsel</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-8 leading-tight rellax drop-shadow-2xl" data-rellax-speed="2" data-aos="fade-up" data-aos-delay="100">
+                Defending Your <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728]">Legacy & Rights</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-12 font-light leading-relaxed rellax" data-rellax-speed="3" data-aos="fade-up" data-aos-delay="200">
+                When the stakes are high, you need more than a lawyer. You need a strategic partner committed to securing your future with unwavering dedication.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center rellax" data-rellax-speed="4" data-aos="fade-up" data-aos-delay="300">
+                <a href="#contact" class="group relative px-10 py-4 bg-gold overflow-hidden min-w-[200px]">
+                    <div class="absolute inset-0 w-full h-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                    <span class="relative font-bold text-primary text-sm uppercase tracking-widest group-hover:text-primary transition-colors">Case Evaluation</span>
+                </a>
+                <a href="#practice" class="group px-10 py-4 border border-white/30 text-white font-bold text-sm uppercase tracking-widest hover:bg-white/5 transition-all duration-300 min-w-[200px] backdrop-blur-sm">
+                    <span class="group-hover:text-gold transition-colors">Our Expertise</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/50">
+            <i class="ph ph-caret-down ph-light text-4xl"></i>
+        </div>
+    </section>
+
+    <!-- 3. Trust Indicators -->
+    <section class="py-12 bg-primary border-b border-white/5">
+        <div class="container mx-auto px-6">
+            <p class="text-center text-slate-400 text-xs uppercase tracking-[0.2em] mb-8">Trusted by industry leaders</p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Placeholders for logos -->
+                <div class="text-2xl font-display font-bold text-white">FORBES</div>
+                <div class="text-2xl font-display font-bold text-white">FORTUNE</div>
+                <div class="text-2xl font-display font-bold text-white">BLOOMBERG</div>
+                <div class="text-2xl font-display font-bold text-white">REUTERS</div>
+                <div class="text-2xl font-display font-bold text-white">WSJ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About The Firm -->
+    <section id="about" class="py-24 bg-surface dark:bg-slate-900 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2 relative group" data-aos="fade-right">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 border-t-[1px] border-l-[1px] border-gold/30 transition-all duration-700 group-hover:top-[-20px] group-hover:left-[-20px]"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 border-b-[1px] border-r-[1px] border-gold/30 transition-all duration-700 group-hover:bottom-[-20px] group-hover:right-[-20px]"></div>
+                    
+                    <div class="relative overflow-hidden">
+                        <a href="images/image_1.jpg" data-fancybox="gallery" data-caption="Our Conference Room">
+                            <img src="images/image_1.jpg" alt="Meeting Room" class="w-full h-[350px] sm:h-[700px] object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-out transform hover:scale-105 shadow-2xl">
+                        </a>
+                        <!-- Reveal Overlay -->
+                        <div class="absolute inset-0 bg-gold/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm flex items-center gap-2">
+                        <span class="w-8 h-[1px] bg-gold"></span> About Lex & Orbis
+                    </span>
+                    <h2 class="font-display text-5xl md:text-6xl text-primary dark:text-white mt-6 mb-8 leading-tight">
+                        Unrelenting Advocacy. <br>
+                        <span class="italic font-serif text-slate-500 relative inline-block">
+                            Proven Results.
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-gold/50" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>
+                        </span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-6 first-letter:text-5xl first-letter:font-display first-letter:text-gold first-letter:mr-2 first-letter:float-left">
+                        For over three decades, Lex & Orbis has stood as a beacon of legal excellence. We believe that every client deserves a defense that is as rigorous as it is strategic. Our firm was founded on the principles of integrity, diligence, and an absolute refusal to settle for mediocrity.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-10">
+                        Whether navigating complex corporate mergers or defending individual liberties, our approach remains the same: meticulous preparation and aggressive representation.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <h4 class="font-display text-4xl text-gold mb-2"><span class="counter" data-target="98">0</span>%</h4>
+                            <p class="text-sm uppercase tracking-wider text-slate-500">Case Success Rate</p>
+                        </div>
+                        <div>
+                            <h4 class="font-display text-4xl text-gold mb-2">$<span class="counter" data-target="500">0</span>M+</h4>
+                            <p class="text-sm uppercase tracking-wider text-slate-500">Recovered for Clients</p>
+                        </div>
+                    </div>
+
+                    <a href="#attorneys" class="group inline-flex items-center gap-2 text-primary dark:text-white font-bold uppercase tracking-widest text-sm hover:text-gold transition-colors">
+                        Meet Our Partners <i class="ph ph-arrow-right ph-light group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Practice Areas (Cinematic Accordion) -->
+    <section id="practice" class="py-24 bg-primary dark:bg-slate-950 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 h-full">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
+                <div class="max-w-2xl">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm flex items-center gap-2 mb-4">
+                        <span class="w-8 h-[1px] bg-gold"></span> Areas of Practice
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl text-white leading-tight">
+                        Specialized Legal <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728]">Expertise</span>
+                    </h2>
+                </div>
+                <div class="hidden md:block pb-2">
+                    <p class="text-slate-400 text-sm uppercase tracking-widest">Hover to expand</p>
+                </div>
+            </div>
+
+            <!-- Accordion Gallery -->
+            <div class="flex flex-col lg:flex-row h-[800px] lg:h-[600px] gap-2 w-full" data-aos="fade-up" data-aos-delay="200">
+                
+                <!-- Item 1: Corporate -->
+                <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/10 last:border-0">
+                    <!-- Background -->
+                    <img src="images/image_2.jpg" alt="Corporate Law" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    
+                    <!-- Collapsed State (Vertical Text) -->
+                    <div class="absolute inset-0 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-500 pointer-events-none">
+                        <h3 class="hidden lg:block font-display text-2xl text-white/50 uppercase tracking-[0.2em] -rotate-90 whitespace-nowrap group-hover:text-gold transition-colors">Corporate Law</h3>
+                        <h3 class="lg:hidden font-display text-2xl text-white/80 uppercase tracking-widest p-8 w-full text-left">Corporate Law</h3>
+                    </div>
+
+                    <!-- Expanded Content -->
+                    <div class="absolute bottom-0 left-0 w-full p-8 lg:p-12 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 flex flex-col justify-end h-full bg-gradient-to-t from-black/90 via-transparent to-transparent">
+                        <i class="ph ph-buildings text-5xl text-gold mb-6"></i>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-4">Corporate Law</h3>
+                        <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-md line-clamp-3 lg:line-clamp-none">
+                            Strategic counsel for mergers, acquisitions, and complex governance. We build the legal framework for your business empire's expansion and security.
+                        </p>
+                        <span class="inline-flex items-center gap-3 text-gold font-bold uppercase tracking-widest text-sm group/btn">
+                            View Case Studies <i class="ph ph-arrow-right group-hover/btn:translate-x-2 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 2: Litigation -->
+                <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/10 last:border-0">
+                    <img src="images/image_3.jpg" alt="Litigation" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-500 pointer-events-none">
+                        <h3 class="hidden lg:block font-display text-2xl text-white/50 uppercase tracking-[0.2em] -rotate-90 whitespace-nowrap group-hover:text-gold transition-colors">Civil Litigation</h3>
+                        <h3 class="lg:hidden font-display text-2xl text-white/80 uppercase tracking-widest p-8 w-full text-left">Civil Litigation</h3>
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 w-full p-8 lg:p-12 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 flex flex-col justify-end h-full bg-gradient-to-t from-black/90 via-transparent to-transparent">
+                        <i class="ph ph-gavel text-5xl text-gold mb-6"></i>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-4">Civil Litigation</h3>
+                        <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-md line-clamp-3 lg:line-clamp-none">
+                            Aggressive representation in high-stakes disputes. From contract breaches to class actions, we fight to protect your interests in the courtroom.
+                        </p>
+                        <span class="inline-flex items-center gap-3 text-gold font-bold uppercase tracking-widest text-sm group/btn">
+                            View Case Studies <i class="ph ph-arrow-right group-hover/btn:translate-x-2 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 3: Real Estate -->
+                <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/10 last:border-0">
+                    <img src="images/image_4.jpg" alt="Real Estate" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-500 pointer-events-none">
+                        <h3 class="hidden lg:block font-display text-2xl text-white/50 uppercase tracking-[0.2em] -rotate-90 whitespace-nowrap group-hover:text-gold transition-colors">Real Estate</h3>
+                        <h3 class="lg:hidden font-display text-2xl text-white/80 uppercase tracking-widest p-8 w-full text-left">Real Estate</h3>
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 w-full p-8 lg:p-12 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 flex flex-col justify-end h-full bg-gradient-to-t from-black/90 via-transparent to-transparent">
+                        <i class="ph ph-house-line text-5xl text-gold mb-6"></i>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-4">Real Estate</h3>
+                        <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-md line-clamp-3 lg:line-clamp-none">
+                            Navigating the complexities of commercial and residential property law. We ensure your investments are secure from acquisition to development.
+                        </p>
+                        <span class="inline-flex items-center gap-3 text-gold font-bold uppercase tracking-widest text-sm group/btn">
+                            View Case Studies <i class="ph ph-arrow-right group-hover/btn:translate-x-2 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 4: Intellectual Property -->
+                <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/10 last:border-0">
+                    <img src="images/image_5.jpg" alt="Intellectual Property" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-500 pointer-events-none">
+                        <h3 class="hidden lg:block font-display text-2xl text-white/50 uppercase tracking-[0.2em] -rotate-90 whitespace-nowrap group-hover:text-gold transition-colors">Intellectual Property</h3>
+                        <h3 class="lg:hidden font-display text-2xl text-white/80 uppercase tracking-widest p-8 w-full text-left">Intellectual Property</h3>
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 w-full p-8 lg:p-12 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 flex flex-col justify-end h-full bg-gradient-to-t from-black/90 via-transparent to-transparent">
+                        <i class="ph ph-lightbulb text-5xl text-gold mb-6"></i>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-4">Intellectual Property</h3>
+                        <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-md line-clamp-3 lg:line-clamp-none">
+                            Safeguarding your innovations and creative assets. We provide robust protection for patents, trademarks, and copyrights in a digital age.
+                        </p>
+                        <span class="inline-flex items-center gap-3 text-gold font-bold uppercase tracking-widest text-sm group/btn">
+                            View Case Studies <i class="ph ph-arrow-right group-hover/btn:translate-x-2 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Why Choose Us -->
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm">Why Choose Us</span>
+                    <h2 class="font-display text-4xl md:text-5xl mt-4 mb-8 leading-tight">
+                        A Tradition of <br>
+                        <span class="text-gold">Legal Excellence</span>
+                    </h2>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-8">
+                        We understand that the outcome of your case can define your future. That's why we bring a multidisciplinary approach, combining deep legal knowledge with strategic foresight.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-gold/30 flex items-center justify-center shrink-0">
+                                <span class="font-display text-gold text-xl">01</span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl mb-2">Strategic Thinking</h4>
+                                <p class="text-slate-400 text-sm">We anticipate challenges before they arise, crafting proactive strategies.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-gold/30 flex items-center justify-center shrink-0">
+                                <span class="font-display text-gold text-xl">02</span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl mb-2">Global Reach</h4>
+                                <p class="text-slate-400 text-sm">With partners across the globe, we handle cross-border matters seamlessly.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-gold/30 flex items-center justify-center shrink-0">
+                                <span class="font-display text-gold text-xl">03</span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl mb-2">Client-Centric</h4>
+                                <p class="text-slate-400 text-sm">Your goals are our command. We are available 24/7 for our premium clients.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left">
+                    <img src="images/image_6.jpg" alt="Statue of Justice" class="w-full h-[350px] sm:h-[700px] object-cover grayscale opacity-80">
+                    <div class="absolute inset-0 border-[20px] border-white/5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Attorneys (Cinematic Hover Reveal) -->
+    <section id="attorneys" class="py-24 bg-surface dark:bg-slate-900 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <!-- Left: Text List -->
+                <div class="lg:w-1/2 z-10" data-aos="fade-right">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm flex items-center gap-2 mb-8">
+                        <span class="w-8 h-[1px] bg-gold"></span> Distinguished Counsel
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl text-primary dark:text-white mb-12 leading-tight">
+                        Partners in <br>
+                        <span class="italic font-serif text-slate-400">Your Success</span>
+                    </h2>
+
+                    <div class="space-y-2" id="attorney-list">
+                        <!-- Item 1 -->
+                        <div class="group relative border-b border-slate-200 dark:border-slate-800 py-8 cursor-pointer transition-all duration-300 hover:pl-8" onmouseenter="changeAttorney(0)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-display text-3xl text-primary dark:text-white group-hover:text-gold transition-colors">James Sterling</h3>
+                                    <p class="text-slate-500 text-sm uppercase tracking-widest mt-2">Senior Partner • Corporate Law</p>
+                                </div>
+                                <i class="ph ph-arrow-right text-2xl text-transparent group-hover:text-gold transition-all duration-300 -translate-x-4 group-hover:translate-x-0"></i>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="group relative border-b border-slate-200 dark:border-slate-800 py-8 cursor-pointer transition-all duration-300 hover:pl-8" onmouseenter="changeAttorney(1)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-display text-3xl text-primary dark:text-white group-hover:text-gold transition-colors">Eleanor Vance</h3>
+                                    <p class="text-slate-500 text-sm uppercase tracking-widest mt-2">Partner • Family Law</p>
+                                </div>
+                                <i class="ph ph-arrow-right text-2xl text-transparent group-hover:text-gold transition-all duration-300 -translate-x-4 group-hover:translate-x-0"></i>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="group relative border-b border-slate-200 dark:border-slate-800 py-8 cursor-pointer transition-all duration-300 hover:pl-8" onmouseenter="changeAttorney(2)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-display text-3xl text-primary dark:text-white group-hover:text-gold transition-colors">Robert Chen</h3>
+                                    <p class="text-slate-500 text-sm uppercase tracking-widest mt-2">Partner • Criminal Defense</p>
+                                </div>
+                                <i class="ph ph-arrow-right text-2xl text-transparent group-hover:text-gold transition-all duration-300 -translate-x-4 group-hover:translate-x-0"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Dynamic Image Display -->
+                <div class="lg:w-1/2 relative h-[600px] w-full" data-aos="fade-left">
+                    <!-- Decorative Frame -->
+                    <div class="absolute inset-4 border border-gold/30 z-20 pointer-events-none"></div>
+                    <div class="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-gold z-20"></div>
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-gold z-20"></div>
+
+                    <!-- Images Container -->
+                    <div class="relative w-full h-full overflow-hidden bg-slate-900 shadow-2xl">
+                        <!-- Image 1 -->
+                        <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-100 scale-100 z-10">
+                            <img src="images/image_7.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
+                                <p class="text-white italic font-serif text-lg">"Justice is not just a concept, it's a practice."</p>
+                                <div class="flex gap-4 mt-4">
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image 2 -->
+                        <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-105 z-0">
+                            <img src="images/image_8.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
+                                <p class="text-white italic font-serif text-lg">"Protecting families, preserving legacies."</p>
+                                <div class="flex gap-4 mt-4">
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image 3 -->
+                        <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-105 z-0">
+                            <img src="images/image_9.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
+                                <p class="text-white italic font-serif text-lg">"Unwavering defense in the face of adversity."</p>
+                                <div class="flex gap-4 mt-4">
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Case Results -->
+    <section id="results" class="py-24 bg-accent dark:bg-slate-950">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div data-aos="fade-right">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm">Track Record</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-primary dark:text-white mt-4">Recent Victories</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-primary dark:text-white font-bold uppercase tracking-widest text-sm hover:text-gold transition-colors" data-aos="fade-left">
+                    View All Cases <i class="ph ph-arrow-right ph-light"></i>
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Case 1 -->
+                <div class="bg-surface dark:bg-slate-900 p-8 border-l-4 border-gold shadow-sm hover:shadow-xl transition-all duration-300" data-aos="fade-up">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div>
+                            <h3 class="font-display text-2xl text-primary dark:text-white mb-2">Tech Corp vs. Global Conglomerate</h3>
+                            <p class="text-slate-500 dark:text-slate-400">Intellectual Property Dispute</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-3xl font-bold text-gold">$125 Million</p>
+                            <p class="text-xs uppercase tracking-widest text-slate-400">Settlement Awarded</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="bg-surface dark:bg-slate-900 p-8 border-l-4 border-gold shadow-sm hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div>
+                            <h3 class="font-display text-2xl text-primary dark:text-white mb-2">State vs. John Doe</h3>
+                            <p class="text-slate-500 dark:text-slate-400">Felony Defense</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-3xl font-bold text-gold">Acquittal</p>
+                            <p class="text-xs uppercase tracking-widest text-slate-400">All Charges Dropped</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="bg-surface dark:bg-slate-900 p-8 border-l-4 border-gold shadow-sm hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div>
+                            <h3 class="font-display text-2xl text-primary dark:text-white mb-2">Estate of Smith</h3>
+                            <p class="text-slate-500 dark:text-slate-400">Probate Litigation</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-3xl font-bold text-gold">$45 Million</p>
+                            <p class="text-xs uppercase tracking-widest text-slate-400">Asset Recovery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Testimonials -->
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold tracking-widest uppercase text-sm">Client Voices</span>
+                <h2 class="font-display text-4xl md:text-5xl mt-4">Trusted by the Best</h2>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper testimonial-slider">
+                <div class="swiper-wrapper pb-12">
+                    <!-- Review 1 -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "Lex & Orbis provided not just legal representation, but a lifeline during the most difficult period of my company's history. Their strategic brilliance is unmatched."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_10.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Alexander Wright</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">CEO, Wright Industries</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "When my family's legacy was at stake, I turned to Lex & Orbis. Their discretion, professionalism, and relentless pursuit of justice secured our future."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_8.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Victoria Sterling</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">Private Client</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "Complex international arbitration requires a special kind of firm. Lex & Orbis delivered a victory that many said was impossible. Simply world-class."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_7.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Marcus Chen</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">Director, Global Trade</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "Lex & Orbis provided exceptional counsel during our merger. Their attention to detail and strategic foresight were instrumental in closing the deal."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_10.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">James Sterling</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">CEO, Sterling Corp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 5 (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "When my family's legacy was at stake, I turned to Lex & Orbis. Their discretion and aggressive representation secured our future. I am forever grateful."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_8.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Eleanor Vance</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">Private Client</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 6 (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:border-gold/50 transition-all duration-300 group h-full">
+                            <div class="flex gap-1 text-gold mb-6">
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                                <i class="ph ph-star ph-fill text-sm"></i>
+                            </div>
+                            <p class="text-slate-300 italic mb-8 leading-relaxed group-hover:text-white transition-colors">
+                                "Complex international arbitration requires a special kind of firm. Lex & Orbis delivered a victory that many said was impossible. Simply world-class."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="images/image_7.jpg" alt="Client" class="w-12 h-12 rounded-full border border-gold object-cover">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Marcus Chen</p>
+                                    <p class="text-gold text-xs uppercase tracking-widest">Director, Global Trade</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Global Reach (New Section) -->
+    <section class="py-24 bg-surface dark:bg-slate-900 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2" data-aos="fade-up">
+                    <span class="text-gold font-bold tracking-widest uppercase text-sm">International Presence</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-primary dark:text-white mt-4 mb-6">Global Influence, <br>Local Expertise</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-8">
+                        In an interconnected world, legal challenges rarely stop at borders. With offices in major financial capitals and a network of partner firms across 40 countries, we provide seamless representation wherever your business takes you.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">New York</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">London</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">Singapore</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">Dubai</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">Zurich</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-gold rounded-full"></div>
+                            <span class="font-display text-primary dark:text-white">Hong Kong</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block lg:w-1/2 relative" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Abstract Map Representation -->
+                    <div class="relative w-full aspect-square max-w-md mx-auto flex items-center justify-center">
+                        <!-- Central Hub -->
+                        <div class="absolute inset-0 bg-primary/5 dark:bg-white/5 rounded-full animate-pulse border border-gold/10"></div>
+                        <div class="absolute inset-12 bg-primary/10 dark:bg-white/10 rounded-full border border-gold/10"></div>
+                        <!-- Increased contrast for readability -->
+                        <div class="absolute inset-24 bg-surface/90 dark:bg-slate-900/90 rounded-full flex items-center justify-center z-10 backdrop-blur-md border border-white/10 shadow-xl">
+                            <div class="text-center">
+                                <span class="block text-4xl font-display font-bold text-primary dark:text-white mb-1"><span class="counter" data-target="40">0</span>+</span>
+                                <span class="text-xs uppercase tracking-widest text-primary dark:text-white font-bold opacity-80">Countries</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Orbiting Ring 1 -->
+                        <div class="absolute inset-0 rounded-full border border-gold/20 animate-[spin_20s_linear_infinite]">
+                            <div class="absolute top-0 left-1/2 w-4 h-4 bg-gold rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+                                <div class="absolute inset-0 bg-gold rounded-full animate-ping opacity-75"></div>
+                            </div>
+                            <div class="absolute bottom-0 left-1/2 w-3 h-3 bg-gold/50 rounded-full -translate-x-1/2 translate-y-1/2"></div>
+                        </div>
+
+                        <!-- Orbiting Ring 2 (Reverse) -->
+                        <div class="absolute inset-8 rounded-full border border-gold/20 animate-[spin_25s_linear_infinite_reverse]">
+                            <div class="absolute left-0 top-1/2 w-3 h-3 bg-gold rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_rgba(212,175,55,0.4)]"></div>
+                            <div class="absolute right-0 top-1/2 w-2 h-2 bg-gold/50 rounded-full translate-x-1/2 -translate-y-1/2"></div>
+                        </div>
+
+                        <!-- Orbiting Ring 3 -->
+                        <div class="absolute inset-16 rounded-full border border-gold/20 animate-[spin_15s_linear_infinite]">
+                            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-gold rounded-full shadow-[0_0_10px_rgba(212,175,55,0.4)]"></div>
+                            <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-gold rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Awards & Recognition (Premium Badges) -->
+    <section class="py-20 bg-accent dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <span class="text-gold font-bold tracking-widest uppercase text-sm">Excellence Recognized</span>
+            
+            <div class="flex flex-wrap justify-center gap-16 md:gap-24 mt-16">
+                
+                <!-- Badge 1 -->
+                <div class="group flex flex-col items-center gap-6" data-aos="fade-up">
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <!-- Decorative Outer Ring -->
+                        <svg class="absolute inset-0 w-full h-full text-gold/20 animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100">
+                            <path id="textPath1" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text font-size="10" font-family="serif" font-weight="bold" letter-spacing="2" fill="currentColor">
+                                <textPath href="#textPath1" startOffset="0%">
+                                    • PREMIER LEGAL RANKING • 2025 •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <!-- Inner Circle -->
+                        <div class="w-16 h-16 rounded-full border border-gold bg-surface dark:bg-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph ph-trophy text-3xl text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Top 100 Firms</h4>
+                        <p class="text-xs text-slate-500 mt-1">Global Ranking</p>
+                    </div>
+                </div>
+
+                <!-- Badge 2 -->
+                <div class="group flex flex-col items-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <svg class="absolute inset-0 w-full h-full text-gold/20 animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100" style="animation-direction: reverse;">
+                            <path id="textPath2" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text font-size="10" font-family="serif" font-weight="bold" letter-spacing="2" fill="currentColor">
+                                <textPath href="#textPath2" startOffset="0%">
+                                    • SUPER LAWYERS • RATED EXCELLENT •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="w-16 h-16 rounded-full border border-gold bg-surface dark:bg-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph ph-seal-check text-3xl text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Super Lawyers</h4>
+                        <p class="text-xs text-slate-500 mt-1">Peer Recognition</p>
+                    </div>
+                </div>
+
+                <!-- Badge 3 -->
+                <div class="group flex flex-col items-center gap-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <svg class="absolute inset-0 w-full h-full text-gold/20 animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100">
+                            <path id="textPath3" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text font-size="10" font-family="serif" font-weight="bold" letter-spacing="2" fill="currentColor">
+                                <textPath href="#textPath3" startOffset="0%">
+                                    • CLIENT CHOICE AWARD • 5 STAR •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="w-16 h-16 rounded-full border border-gold bg-surface dark:bg-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph ph-star text-3xl text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Client Choice</h4>
+                        <p class="text-xs text-slate-500 mt-1">5-Star Rated</p>
+                    </div>
+                </div>
+
+                <!-- Badge 4 -->
+                <div class="group flex flex-col items-center gap-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <svg class="absolute inset-0 w-full h-full text-gold/20 animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100" style="animation-direction: reverse;">
+                            <path id="textPath4" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text font-size="10" font-family="serif" font-weight="bold" letter-spacing="2" fill="currentColor">
+                                <textPath href="#textPath4" startOffset="0%">
+                                    • BEST LITIGATION FIRM • 2024 •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="w-16 h-16 rounded-full border border-gold bg-surface dark:bg-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph ph-scales text-3xl text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Best Litigation</h4>
+                        <p class="text-xs text-slate-500 mt-1">Industry Award</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Process -->
+    <section class="py-24 bg-surface dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <span class="text-gold font-bold tracking-widest uppercase text-sm">Our Methodology</span>
+                <h2 class="font-display text-4xl md:text-5xl text-primary dark:text-white mt-4">The Path to Victory</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-200 dark:bg-slate-800 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-24 h-24 bg-surface dark:bg-slate-900 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-magnifying-glass ph-light text-4xl text-primary dark:text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-primary dark:text-white mb-3">Discovery</h3>
+                    <p class="text-slate-500 text-sm">Deep dive investigation into every facet of your case.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-24 h-24 bg-surface dark:bg-slate-900 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-strategy ph-light text-4xl text-primary dark:text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-primary dark:text-white mb-3">Strategy</h3>
+                    <p class="text-slate-500 text-sm">Crafting a bespoke legal roadmap tailored to your goals.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-24 h-24 bg-surface dark:bg-slate-900 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-gavel ph-light text-4xl text-primary dark:text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-primary dark:text-white mb-3">Execution</h3>
+                    <p class="text-slate-500 text-sm">Aggressive advocacy in the boardroom or courtroom.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-24 h-24 bg-surface dark:bg-slate-900 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-trophy ph-light text-4xl text-primary dark:text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-primary dark:text-white mb-3">Resolution</h3>
+                    <p class="text-slate-500 text-sm">Securing the optimal outcome for your future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="py-24 bg-accent dark:bg-slate-950">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl text-primary dark:text-white">Common Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="accordion-item bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300 hover:border-gold/50">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-display text-lg text-primary dark:text-white group">
+                        <span>How do you structure your fees?</span>
+                        <i class="ph ph-caret-down ph-light transition-transform duration-300 group-hover:text-gold"></i>
+                    </button>
+                    <div class="accordion-content grid grid-rows-[0fr] transition-all duration-500 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="p-6 pt-0 text-slate-600 dark:text-slate-400 leading-relaxed">
+                                We offer transparent fee structures tailored to the nature of the case. This may include hourly rates, flat fees, or contingency arrangements for specific litigation matters. We discuss all costs upfront during the initial consultation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="accordion-item bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300 hover:border-gold/50">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-display text-lg text-primary dark:text-white group">
+                        <span>Do you handle international cases?</span>
+                        <i class="ph ph-caret-down ph-light transition-transform duration-300 group-hover:text-gold"></i>
+                    </button>
+                    <div class="accordion-content grid grid-rows-[0fr] transition-all duration-500 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="p-6 pt-0 text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Yes. Lex & Orbis has a dedicated international law division. We frequently represent clients in cross-border disputes, international arbitration, and global corporate transactions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="accordion-item bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300 hover:border-gold/50">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-display text-lg text-primary dark:text-white group">
+                        <span>What should I bring to the initial consultation?</span>
+                        <i class="ph ph-caret-down ph-light transition-transform duration-300 group-hover:text-gold"></i>
+                    </button>
+                    <div class="accordion-content grid grid-rows-[0fr] transition-all duration-500 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="p-6 pt-0 text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Please bring all relevant documentation, including contracts, correspondence, court notices, and a timeline of events. The more information you provide, the better we can assess your legal position.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Contact -->
+    <section id="contact" class="py-24 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="bg-surface dark:bg-slate-900 px-4 py-8 md:p-16 max-w-5xl mx-auto shadow-2xl border-t-4 border-gold">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <div>
+                        <span class="text-gold font-bold tracking-widest uppercase text-sm">Get in Touch</span>
+                        <h2 class="font-display text-4xl text-primary dark:text-white mt-4 mb-6">Secure Your Future</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8">
+                            Contact us today for a confidential consultation. Our team is ready to listen and act.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-gold/10 flex items-center justify-center text-gold">
+                                    <i class="ph ph-map-pin ph-light text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary dark:text-white">Headquarters</p>
+                                    <p class="text-slate-500 text-sm">100 Wall Street, Suite 5000, NY 10005</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-gold/10 flex items-center justify-center text-gold">
+                                    <i class="ph ph-phone ph-light text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary dark:text-white">Phone</p>
+                                    <p class="text-slate-500 text-sm">+1 (212) 555-0199</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-gold/10 flex items-center justify-center text-gold">
+                                    <i class="ph ph-envelope ph-light text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary dark:text-white">Email</p>
+                                    <p class="text-slate-500 text-sm">counsel@lexorbis.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <input type="text" placeholder="First Name" class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none">
+                            <input type="text" placeholder="Last Name" class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none">
+                        </div>
+                        <input type="email" placeholder="Email Address" class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none">
+                        
+                        <!-- Custom Select Wrapper -->
+                        <div class="relative">
+                            <select class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none appearance-none cursor-pointer">
+                                <option>Corporate Law</option>
+                                <option>Criminal Defense</option>
+                                <option>Family Law</option>
+                                <option>Other</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                                <i class="ph ph-caret-down ph-bold"></i>
+                            </div>
+                        </div>
+
+                        <textarea rows="4" placeholder="Case Details" class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none"></textarea>
+                        <button class="w-full py-4 bg-gold text-primary font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-300">
+                            Request Consultation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-slate-400 py-16 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-4 group mb-6">
+                        <div class="relative flex items-center justify-center">
+                            <i class="ph ph-scales ph-fill text-4xl text-gold relative z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-display text-2xl font-bold text-white tracking-widest uppercase leading-none">Lex<span class="text-gold"> & </span>Orbis</span>
+                            <div class="flex items-center gap-2 mt-1">
+                                <div class="h-[1px] w-4 bg-gold/50"></div>
+                                <span class="text-[9px] text-slate-300 tracking-[0.3em] uppercase">Est. 1985</span>
+                                <div class="h-[1px] w-4 bg-gold/50"></div>
+                            </div>
+                        </div>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Providing elite legal counsel to individuals and corporations worldwide. Excellence is not just our goal; it is our standard.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-linkedin-logo ph-light text-xl"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-twitter-logo ph-light text-xl"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-facebook-logo ph-light text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-display font-bold mb-6">Practice Areas</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-gold transition-colors">Corporate Law</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Criminal Defense</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Family Law</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Real Estate</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Intellectual Property</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-gold transition-colors">About The Firm</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Our Attorneys</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Case Results</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold mb-6">Newsletter</h4>
+                    <p class="text-sm mb-4">Subscribe for legal insights and firm news.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email" class="bg-white/5 border border-white/10 px-4 py-2 w-full focus:border-gold outline-none text-white">
+                        <button class="bg-gold text-primary px-4 py-2 font-bold hover:bg-white transition-colors">
+                            <i class="ph ph-arrow-right ph-light"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-xs uppercase tracking-wider">
+                <p class="text-center md:text-left">&copy; 2025 Lex & Orbis LLP. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-6 mt-4 md:mt-0 items-center">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                    <a href="#" class="hover:text-white">Disclaimer</a>
+                    <a href="https://timekairos.com.ua/" class="developer-badge" target="_blank" rel="noopener noreferrer">
+                        <span class="developer-badge__dot"></span>
+                        Developed by TimeKairos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 50
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const spans = btn.querySelectorAll('span[aria-hidden="true"]');
+
+        btn.addEventListener('click', () => {
+            // Toggle Menu Animation Classes
+            menu.classList.toggle('-translate-y-[120%]');
+            menu.classList.toggle('opacity-0');
+            menu.classList.toggle('pointer-events-none');
+            
+            // Check if menu is CLOSED (based on opacity class presence)
+            const isClosed = menu.classList.contains('opacity-0');
+            
+            if (isClosed) {
+                // Reset to hamburger
+                spans[0].classList.remove('rotate-45', 'translate-y-0');
+                spans[0].classList.add('-translate-y-2');
+                
+                spans[1].classList.remove('opacity-0');
+                
+                spans[2].classList.remove('-rotate-45', 'translate-y-0');
+                spans[2].classList.add('translate-y-2');
+            } else {
+                // Transform to X
+                spans[0].classList.remove('-translate-y-2');
+                spans[0].classList.add('rotate-45', 'translate-y-0');
+                
+                spans[1].classList.add('opacity-0');
+                
+                spans[2].classList.remove('translate-y-2');
+                spans[2].classList.add('-rotate-45', 'translate-y-0');
+            }
+        });
+
+        // Theme Management
+        const root = document.documentElement;
+
+        function setTheme(theme) {
+            // Remove all theme attributes first
+            root.removeAttribute('data-theme');
+            
+            if (theme !== 'default') {
+                root.setAttribute('data-theme', theme);
+            }
+
+            localStorage.setItem('theme', theme);
+        }
+
+        // Initialize Theme
+        const savedTheme = localStorage.getItem('theme') || 'default';
+        setTheme(savedTheme);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+    <!-- Libraries Scripts -->
+    <script src="js/rellax.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/fancybox.umd.js"></script>
+
+    <script>
+        // Initialize Rellax
+        var rellax = new Rellax('.rellax');
+
+        // Initialize Swiper
+        const swiper = new Swiper('.testimonial-slider', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            }
+        });
+
+        // Initialize Fancybox
+        Fancybox.bind("[data-fancybox]", {
+            // Your custom options
+        });
+
+        // Animated Counters
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // The lower the slower
+
+        const animateCounters = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        };
+
+        const counterObserver = new IntersectionObserver(animateCounters, {
+            root: null,
+            threshold: 0.5
+        });
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Accordion Logic
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                // Check if current is open
+                const isOpen = content.classList.contains('grid-rows-[1fr]');
+                
+                // Close all others
+                document.querySelectorAll('.accordion-content').forEach(c => {
+                    c.classList.remove('grid-rows-[1fr]');
+                    c.classList.add('grid-rows-[0fr]');
+                });
+                
+                document.querySelectorAll('.accordion-header i').forEach(i => {
+                    i.classList.remove('rotate-180');
+                });
+
+                // Toggle current
+                if (!isOpen) {
+                    content.classList.remove('grid-rows-[0fr]');
+                    content.classList.add('grid-rows-[1fr]');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Attorney Hover Logic
+        function changeAttorney(index) {
+            const images = document.querySelectorAll('.attorney-image');
+            
+            images.forEach((img, i) => {
+                if (i === index) {
+                    img.classList.remove('opacity-0', 'scale-105', 'z-0');
+                    img.classList.add('opacity-100', 'scale-100', 'z-10');
+                } else {
+                    img.classList.remove('opacity-100', 'scale-100', 'z-10');
+                    img.classList.add('opacity-0', 'scale-105', 'z-0');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
