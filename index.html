@@ -13,37 +13,7 @@
     <script src="js/phosphor-icons.js"></script>
 
     <!-- Tailwind CSS -->
-    <script src="js/tailwindcss.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: 'rgb(var(--color-primary) / <alpha-value>)',
-                        secondary: 'rgb(var(--color-secondary) / <alpha-value>)',
-                        accent: 'rgb(var(--color-accent) / <alpha-value>)',
-                        surface: 'rgb(var(--color-surface) / <alpha-value>)',
-                        gold: 'rgb(var(--color-gold) / <alpha-value>)',
-                    },
-                    fontFamily: {
-                        sans: ['Lato', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        display: ['Cinzel', 'serif'],
-                    },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="css/style.css" rel="stylesheet">
     
     <!-- Icons -->
     <!-- Lucide removed in favor of Phosphor -->
@@ -62,6 +32,7 @@
             --color-accent: 248 250 252;    /* Light Gray */
             --color-surface: 255 255 255;   /* White */
             --color-gold: 212 175 55;       /* Classic Gold */
+            --color-gold-dark: 138 109 11;  /* Darker Gold for Text Contrast */
         }
 
         [data-theme="liberty"] {
@@ -71,6 +42,7 @@
             --color-accent: 245 245 245;    /* Neutral 100 */
             --color-surface: 255 255 255;
             --color-gold: 163 163 163;      /* Silver */
+            --color-gold-dark: 82 82 82;    /* Darker Silver */
         }
 
         [data-theme="verdict"] {
@@ -80,6 +52,7 @@
             --color-accent: 236 253 245;    /* Emerald 50 */
             --color-surface: 255 255 255;
             --color-gold: 180 83 9;         /* Bronze */
+            --color-gold-dark: 120 53 15;   /* Darker Bronze */
         }
 
         [data-theme="equity"] {
@@ -89,6 +62,7 @@
             --color-accent: 255 241 242;    /* Rose 50 */
             --color-surface: 255 255 255;
             --color-gold: 251 191 36;       /* Amber */
+            --color-gold-dark: 180 83 9;    /* Darker Amber */
         }
 
         [data-theme="trust"] {
@@ -98,6 +72,7 @@
             --color-accent: 239 246 255;    /* Blue 50 */
             --color-surface: 255 255 255;
             --color-gold: 229 231 235;      /* Platinum */
+            --color-gold-dark: 71 85 105;   /* Darker Platinum (Slate) */
         }
 
         /* Developer Badge */
@@ -198,6 +173,19 @@
             opacity: 0.5;
             transition: all 0.3s ease;
             border-radius: 50%; /* Circle by default */
+            position: relative;
+            margin: 0 8px !important;
+        }
+
+        /* Increase touch target area */
+        .swiper-pagination-bullet::after {
+            content: '';
+            position: absolute;
+            top: -16px;
+            bottom: -16px;
+            left: -16px;
+            right: -16px;
+            cursor: pointer;
         }
         
         .swiper-pagination-bullet-active {
@@ -239,7 +227,7 @@
                     
                     <!-- Theme Selector -->
                     <div class="relative group">
-                        <button class="p-2 text-white/80 hover:text-gold transition-colors">
+                        <button class="p-2 text-white/80 hover:text-gold transition-colors" aria-label="Select Theme">
                             <i class="ph ph-palette ph-light text-xl"></i>
                         </button>
                         <!-- Dropdown with bridge -->
@@ -302,7 +290,7 @@
     <section id="home" class="relative min-h-screen lg:h-screen flex items-center justify-center overflow-hidden py-32 lg:py-0">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80')] bg-cover bg-center bg-no-repeat"></div>
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=60&w=1920')] bg-cover bg-center bg-no-repeat"></div>
             
             <div class="absolute inset-0 bg-slate-950/60 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
@@ -420,11 +408,11 @@
                     
                     <div class="grid grid-cols-2 gap-8 mb-10">
                         <div>
-                            <h4 class="font-display text-4xl text-gold mb-2"><span class="counter" data-target="98">0</span>%</h4>
+                            <h3 class="font-display text-4xl text-gold mb-2"><span class="counter" data-target="98">0</span>%</h3>
                             <p class="text-sm uppercase tracking-wider text-slate-500">Case Success Rate</p>
                         </div>
                         <div>
-                            <h4 class="font-display text-4xl text-gold mb-2">$<span class="counter" data-target="500">0</span>M+</h4>
+                            <h3 class="font-display text-4xl text-gold mb-2">$<span class="counter" data-target="500">0</span>M+</h3>
                             <p class="text-sm uppercase tracking-wider text-slate-500">Recovered for Clients</p>
                         </div>
                     </div>
@@ -577,7 +565,7 @@
                                 <span class="font-display text-gold text-xl">01</span>
                             </div>
                             <div>
-                                <h4 class="font-display text-xl mb-2">Strategic Thinking</h4>
+                                <h3 class="font-display text-xl mb-2">Strategic Thinking</h3>
                                 <p class="text-slate-400 text-sm">We anticipate challenges before they arise, crafting proactive strategies.</p>
                             </div>
                         </div>
@@ -586,7 +574,7 @@
                                 <span class="font-display text-gold text-xl">02</span>
                             </div>
                             <div>
-                                <h4 class="font-display text-xl mb-2">Global Reach</h4>
+                                <h3 class="font-display text-xl mb-2">Global Reach</h3>
                                 <p class="text-slate-400 text-sm">With partners across the globe, we handle cross-border matters seamlessly.</p>
                             </div>
                         </div>
@@ -595,7 +583,7 @@
                                 <span class="font-display text-gold text-xl">03</span>
                             </div>
                             <div>
-                                <h4 class="font-display text-xl mb-2">Client-Centric</h4>
+                                <h3 class="font-display text-xl mb-2">Client-Centric</h3>
                                 <p class="text-slate-400 text-sm">Your goals are our command. We are available 24/7 for our premium clients.</p>
                             </div>
                         </div>
@@ -672,36 +660,36 @@
                     <div class="relative w-full h-full overflow-hidden bg-slate-900 shadow-2xl">
                         <!-- Image 1 -->
                         <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-100 scale-100 z-10">
-                            <img src="images/image_7.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="images/image_7.jpg" alt="Portrait of James Sterling" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
                             <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
                                 <p class="text-white italic font-serif text-lg">"Justice is not just a concept, it's a practice."</p>
                                 <div class="flex gap-4 mt-4">
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="James Sterling LinkedIn"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="James Sterling Email"><i class="ph ph-envelope text-2xl"></i></a>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Image 2 -->
                         <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-105 z-0">
-                            <img src="images/image_8.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="images/image_8.jpg" alt="Portrait of Eleanor Vance" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
                             <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
                                 <p class="text-white italic font-serif text-lg">"Protecting families, preserving legacies."</p>
                                 <div class="flex gap-4 mt-4">
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="Eleanor Vance LinkedIn"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="Eleanor Vance Email"><i class="ph ph-envelope text-2xl"></i></a>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Image 3 -->
                         <div class="attorney-image absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-105 z-0">
-                            <img src="images/image_9.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="images/image_9.jpg" alt="Portrait of Robert Chen" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
                             <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
                                 <p class="text-white italic font-serif text-lg">"Unwavering defense in the face of adversity."</p>
                                 <div class="flex gap-4 mt-4">
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-2xl"></i></a>
-                                    <a href="#" class="text-gold hover:text-white transition-colors"><i class="ph ph-envelope text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="Robert Chen LinkedIn"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                                    <a href="#" class="text-gold hover:text-white transition-colors" aria-label="Robert Chen Email"><i class="ph ph-envelope text-2xl"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -1004,7 +992,7 @@
     <!-- 11. Awards & Recognition (Premium Badges) -->
     <section class="py-20 bg-accent dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
         <div class="container mx-auto px-6 text-center">
-            <span class="text-gold font-bold tracking-widest uppercase text-sm">Excellence Recognized</span>
+            <h2 class="text-gold-dark dark:text-gold font-bold tracking-widest uppercase text-sm">Excellence Recognized</h2>
             
             <div class="flex flex-wrap justify-center gap-16 md:gap-24 mt-16">
                 
@@ -1026,7 +1014,7 @@
                         </div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Top 100 Firms</h4>
+                        <h3 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Top 100 Firms</h3>
                         <p class="text-xs text-slate-500 mt-1">Global Ranking</p>
                     </div>
                 </div>
@@ -1047,7 +1035,7 @@
                         </div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Super Lawyers</h4>
+                        <h3 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Super Lawyers</h3>
                         <p class="text-xs text-slate-500 mt-1">Peer Recognition</p>
                     </div>
                 </div>
@@ -1068,7 +1056,7 @@
                         </div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Client Choice</h4>
+                        <h3 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Client Choice</h3>
                         <p class="text-xs text-slate-500 mt-1">5-Star Rated</p>
                     </div>
                 </div>
@@ -1089,7 +1077,7 @@
                         </div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Best Litigation</h4>
+                        <h3 class="font-display font-bold text-primary dark:text-white uppercase tracking-wider text-sm">Best Litigation</h3>
                         <p class="text-xs text-slate-500 mt-1">Industry Award</p>
                     </div>
                 </div>
@@ -1102,7 +1090,7 @@
     <section class="py-24 bg-surface dark:bg-slate-900">
         <div class="container mx-auto px-6">
             <div class="text-center mb-20">
-                <span class="text-gold font-bold tracking-widest uppercase text-sm">Our Methodology</span>
+                <span class="text-gold-dark dark:text-gold font-bold tracking-widest uppercase text-sm">Our Methodology</span>
                 <h2 class="font-display text-4xl md:text-5xl text-primary dark:text-white mt-4">The Path to Victory</h2>
             </div>
 
@@ -1207,12 +1195,12 @@
 
     <!-- 12. Contact -->
     <section id="contact" class="py-24 bg-primary relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=60&w=1920')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div class="container mx-auto px-6 relative z-10">
             <div class="bg-surface dark:bg-slate-900 px-4 py-8 md:p-16 max-w-5xl mx-auto shadow-2xl border-t-4 border-gold">
                 <div class="grid md:grid-cols-2 gap-16">
                     <div>
-                        <span class="text-gold font-bold tracking-widest uppercase text-sm">Get in Touch</span>
+                        <span class="text-gold-dark dark:text-gold font-bold tracking-widest uppercase text-sm">Get in Touch</span>
                         <h2 class="font-display text-4xl text-primary dark:text-white mt-4 mb-6">Secure Your Future</h2>
                         <p class="text-slate-600 dark:text-slate-400 mb-8">
                             Contact us today for a confidential consultation. Our team is ready to listen and act.
@@ -1258,7 +1246,7 @@
                         
                         <!-- Custom Select Wrapper -->
                         <div class="relative">
-                            <select class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none appearance-none cursor-pointer">
+                            <select class="w-full bg-accent dark:bg-slate-800 border-none p-4 text-primary dark:text-white focus:ring-2 focus:ring-gold outline-none appearance-none cursor-pointer" aria-label="Practice Area">
                                 <option>Corporate Law</option>
                                 <option>Criminal Defense</option>
                                 <option>Family Law</option>
@@ -1301,14 +1289,14 @@
                         Providing elite legal counsel to individuals and corporations worldwide. Excellence is not just our goal; it is our standard.
                     </p>
                     <div class="flex gap-4">
-                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-linkedin-logo ph-light text-xl"></i></a>
-                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-twitter-logo ph-light text-xl"></i></a>
-                        <a href="#" class="hover:text-gold transition-colors"><i class="ph ph-facebook-logo ph-light text-xl"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors" aria-label="LinkedIn"><i class="ph ph-linkedin-logo ph-light text-xl"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors" aria-label="Twitter"><i class="ph ph-twitter-logo ph-light text-xl"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors" aria-label="Facebook"><i class="ph ph-facebook-logo ph-light text-xl"></i></a>
                     </div>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-display font-bold mb-6">Practice Areas</h4>
+                    <h3 class="text-white font-display font-bold mb-6">Practice Areas</h3>
                     <ul class="space-y-3 text-sm">
                         <li><a href="#" class="hover:text-gold transition-colors">Corporate Law</a></li>
                         <li><a href="#" class="hover:text-gold transition-colors">Criminal Defense</a></li>
@@ -1319,7 +1307,7 @@
                 </div>
 
                 <div>
-                    <h4 class="text-white font-display font-bold mb-6">Quick Links</h4>
+                    <h3 class="text-white font-display font-bold mb-6">Quick Links</h3>
                     <ul class="space-y-3 text-sm">
                         <li><a href="#" class="hover:text-gold transition-colors">About The Firm</a></li>
                         <li><a href="#" class="hover:text-gold transition-colors">Our Attorneys</a></li>
@@ -1330,11 +1318,12 @@
                 </div>
 
                 <div>
-                    <h4 class="text-white font-display font-bold mb-6">Newsletter</h4>
+                    <h3 class="text-white font-display font-bold mb-6">Newsletter</h3>
                     <p class="text-sm mb-4">Subscribe for legal insights and firm news.</p>
                     <div class="flex">
                         <input type="email" placeholder="Email" class="bg-white/5 border border-white/10 px-4 py-2 w-full focus:border-gold outline-none text-white">
                         <button class="bg-gold text-primary px-4 py-2 font-bold hover:bg-white transition-colors">
+                            <span class="sr-only">Subscribe</span>
                             <i class="ph ph-arrow-right ph-light"></i>
                         </button>
                     </div>
